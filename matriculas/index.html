@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Performance Esportiva: aulas no seu condomínio</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Aulas de futsal, natação, judô, ginástica e outras modalidades para crianças e adolescentes dentro do condomínio. Veja turmas por idade e horário e faça a matrícula online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#turmas">Ir para as turmas</a>
+
+<header class="topo" id="topo">
+  <div class="caixa">
+    <a class="logo" href="#topo" aria-label="Performance Esportiva, início"><img src="img/logo-azul.webp" width="512" height="134" alt="Performance Esportiva"></a>
+    <nav id="menu" aria-label="Principal">
+      <a href="#turmas">Turmas</a>
+      <a href="#modalidades">Modalidades</a>
+      <a href="#valores">Valores</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#sindicos">Para condomínios</a>
+    </nav>
+    <button type="button" class="bt linha" data-contato="">Fale com a gente</button>
+    <button type="button" class="bt-menu" id="btMenu" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"></button>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="abre">
+    <svg class="fundo" viewBox="0 0 1600 680" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="fSome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+        <mask id="fFaixas" maskUnits="userSpaceOnUse" x="-200" y="0" width="2000" height="680"><g transform="skewX(-9)"><g class="faixas" fill="url(#fSome)">
+          <rect x="-60" width="190" height="680" opacity=".75"/><rect x="150" width="70" height="680" opacity=".4"/><rect x="240" width="330" height="680" opacity=".55"/><rect x="590" width="120" height="680" opacity=".9"/><rect x="730" width="260" height="680" opacity=".5"/><rect x="1010" width="90" height="680"/><rect x="1120" width="300" height="680" opacity=".7"/><rect x="1440" width="150" height="680"/><rect x="1610" width="240" height="680" opacity=".6"/>
+        </g></g></mask>
+      </defs>
+      <image href="img/natacao.webp" x="-60" y="-60" width="1720" height="1147" preserveAspectRatio="xMidYMin slice" mask="url(#fFaixas)"/>
+    </svg>
+    <div class="caixa abre-grade">
+      <div class="abre-texto">
+        <h1>Esporte para o seu filho sem sair do condomínio</h1>
+        <p>Escolha o condomínio, a idade e o horário. A matrícula é feita aqui mesmo.</p>
+      </div>
+      <div class="tiras" aria-hidden="true">
+        <span><img src="img/parkour.webp" width="1100" height="733" alt=""></span>
+        <span><img src="img/gr.webp" width="527" height="901" alt=""></span>
+        <span><img src="img/judo.webp" width="690" height="640" alt=""></span>
+      </div>
+    </div>
+    <div class="caixa">
+      <form class="achador" id="achador">
+        <div class="ach-condo">
+          <label for="condoA">Qual é o seu condomínio?</label>
+          <div class="combo" data-combo="A"></div>
+          <p class="erro" id="erroCondo" role="alert"></p>
+        </div>
+        <div class="ach-idade">
+          <label for="idadeA">Quantos anos seu filho tem?</label>
+          <div class="regua" data-regua="A"></div>
+        </div>
+        <div class="ach-fim">
+          <button class="bt forte">Ver turmas</button>
+          <p id="previa" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="turmas" id="turmas">
+    <div class="caixa">
+      <h2 id="tituloTurmas" tabindex="-1">Turmas por condomínio</h2>
+      <div id="filtros" class="filtros"></div>
+      <div id="resultado" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="mods" id="modalidades">
+    <div class="caixa">
+      <h2>Da quadra à piscina</h2>
+      <p class="sub">Toque em uma modalidade para ver em quais condomínios ela tem turma.</p>
+      <div class="mosaico" id="mosaico"></div>
+      <div id="ondeTem" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="valores" id="valores">
+    <div class="caixa">
+      <h2>Quanto custa por mês</h2>
+      <div class="planos" id="planos"></div>
+      <p class="nota">Valores de exemplo, os mesmos da unidade CDJ Educacional no site atual. A taxa de matrícula é paga uma única vez.</p>
+    </div>
+  </section>
+
+  <section class="duvidas" id="duvidas">
+    <div class="caixa duv-grade">
+      <div>
+        <h2>O que os pais costumam perguntar</h2>
+        <img src="img/equipe.webp" width="744" height="562" alt="Três profissionais da Performance Esportiva em um festival" loading="lazy">
+      </div>
+      <div class="faq">
+        <details open><summary>Qual é a diferença entre o plano mensal e o anual?</summary><p>Os dois são pagos todo mês e têm uma taxa de matrícula única. No anual a mensalidade é menor, porque o curso é parcelado, e o cancelamento gera multa de 20% sobre o valor total do curso.</p></details>
+        <details><summary>Tem desconto para irmãos ou para mais de uma aula?</summary><p>Tem. Duas matrículas dão 5% de desconto, três dão 10% e assim por diante. O cálculo aparece no resumo antes do pagamento.</p></details>
+        <details><summary>Como eu pago?</summary><p>Por cartão de crédito ou Pix.</p></details>
+        <details><summary>Dá para trocar de modalidade durante o ano?</summary><p>Dá, se a turma desejada tiver vaga.</p></details>
+        <details><summary>E se a turma da idade do meu filho estiver cheia?</summary><p>Entre na lista de espera pela própria turma. A equipe fala com você quando abrir uma vaga.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sindicos" id="sindicos">
+    <img class="sind-foto" src="img/condominio.webp" width="1600" height="893" alt="" loading="lazy">
+    <div class="caixa">
+      <div class="sind-texto">
+        <h2>Seu condomínio ainda não tem aula?</h2>
+        <p>Morador, síndico ou administradora: conte quais espaços existem aí e a equipe monta uma proposta de turmas.</p>
+        <button type="button" class="bt forte" data-contato="levar">Levar a Performance para cá</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="matricula" hidden></main>
+
+<footer>
+  <div class="caixa rod-grade">
+    <img src="img/logo-branco.webp" width="512" height="134" alt="Performance Esportiva">
+    <div><h3>Contato</h3><p>(61) 99366-2472</p><p>(61) 99526-3146</p><p>performancerecreativa@gmail.com</p></div>
+    <div><h3>Site</h3><p><a href="#turmas">Turmas</a></p><p><a href="#valores">Valores</a></p><p><a href="#duvidas">Dúvidas</a></p></div>
+    <div><h3>Atendimento</h3><p>Tire dúvidas sobre turmas ou matrícula.</p><p><button type="button" class="bt claro" data-contato="">Falar no WhatsApp</button></p></div>
+  </div>
+  <div class="caixa rod-fim"><p>Protótipo com condomínios, turmas, vagas e valores de exemplo. Nenhum dado é enviado e nenhum pagamento é cobrado.</p><p>Desenvolvido por Concept Agência Digital</p></div>
+</footer>
+
+<div class="bandeja" id="bandeja" role="region" aria-label="Turma escolhida" aria-hidden="true" inert></div>
+<dialog id="contato" aria-labelledby="ctTitulo"></dialog>
+
+<script src="icones.js"></script>
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

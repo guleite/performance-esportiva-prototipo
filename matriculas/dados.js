@@ -1,0 +1,101 @@
+/* DADOS DO SISTEMA
+   Tudo que muda no dia a dia fica aqui: condomínios, turmas, horários, faixa etária, vagas e valores.
+   ATENÇÃO: condomínios, turmas, vagas e valores abaixo são de EXEMPLO. Trocar pelos dados reais da Performance.
+   Na versão final, este arquivo dá lugar ao painel administrativo. */
+
+const WHATSAPP = '5561993662472'; // número do site atual, confirmar qual atende condomínios
+
+/* capa: as duas modalidades que aparecem em foto no cartão do condomínio */
+const CONDOMINIOS = [
+  { id: 'ipe',      nome: 'Residencial Exemplo Ipê',      bairro: 'Águas Claras', capa: ['futsal', 'natacao'] },
+  { id: 'buriti',   nome: 'Condomínio Exemplo Buriti',    bairro: 'Vicente Pires', capa: ['parkour', 'bale'] },
+  { id: 'jatoba',   nome: 'Residencial Exemplo Jatobá',   bairro: 'Sudoeste', capa: ['ga', 'judo'] },
+  { id: 'sucupira', nome: 'Condomínio Exemplo Sucupira',  bairro: 'Noroeste', capa: ['volei', 'futsal'] },
+  { id: 'pequi',    nome: 'Residencial Exemplo Pequi',    bairro: 'Guará', capa: ['gr', 'funcional'] }
+];
+
+const MODALIDADES = {
+  futsal:    { nome: 'Futsal',             foto: 'futsal.webp', foco: '62% 60%', texto: 'Passe, drible e jogo em equipe na quadra.' },
+  natacao:   { nome: 'Natação', foto: 'natacao.webp', foco: '38% 60%',            texto: 'Adaptação à água e os primeiros estilos.' },
+  judo:      { nome: 'Judô',               foto: 'judo.webp', foco: '45% 40%',   texto: 'Quedas, projeções e respeito ao colega de treino.' },
+  gr:        { nome: 'Ginástica Rítmica',  foto: 'gr.webp', foco: '50% 8%',     texto: 'Bola, arco e fita, com postura e flexibilidade.' },
+  ga:        { nome: 'Ginástica Artística', foto: 'ga.webp', foco: '28% 30%', texto: 'Rolamentos, estrela, parada de mãos e equilíbrio.' },
+  parkour:   { nome: 'Parkour', foto: 'parkour.webp', foco: '52% 25%',            texto: 'Saltar, escalar e aterrissar com técnica.' },
+  funcional: { nome: 'Funcional Kids', foto: 'funcional.webp', foco: '62% 30%',     texto: 'Circuitos com corrida, corda e agachamento.' },
+  bale:      { nome: 'Balé',               foto: 'bale.webp', foco: '45% 40%',   texto: 'Música, ritmo e as primeiras posições.' },
+  volei:     { nome: 'Vôlei',              foto: 'volei.webp', foco: '72% 50%',  texto: 'Toque, manchete, saque e muito jogo.' }
+};
+
+const DIAS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+
+/* modalidade, idade mínima, idade máxima, dias (0 = segunda), início, fim, local, vagas */
+const GRADE = {
+  ipe: [
+    ['futsal', 4, 6,  [0, 2], '17:00', '17:50', 'Quadra', 6],
+    ['futsal', 7, 9,  [0, 2], '18:00', '18:50', 'Quadra', 4],
+    ['futsal', 7, 9,  [1, 3], '18:00', '18:50', 'Quadra', 9],
+    ['futsal', 7, 10, [5],    '09:00', '10:30', 'Quadra', 7],
+    ['futsal', 10, 13, [1, 3], '19:00', '19:50', 'Quadra', 5],
+    ['natacao', 3, 5, [1, 3], '09:00', '09:40', 'Piscina', 3],
+    ['natacao', 6, 9, [1, 3], '17:00', '17:50', 'Piscina', 2],
+    ['natacao', 6, 9, [0, 2], '08:00', '08:50', 'Piscina', 5],
+    ['natacao', 10, 14, [4],  '17:00', '18:20', 'Piscina', 6],
+    ['judo', 5, 8,    [0, 2], '19:00', '19:50', 'Salão', 8],
+    ['judo', 9, 13,   [4],    '18:30', '20:00', 'Salão', 6],
+    ['gr', 5, 8,      [1, 3], '16:00', '16:50', 'Salão', 0],
+    ['gr', 5, 8,      [4],    '16:30', '18:00', 'Salão', 4],
+    ['funcional', 7, 12, [0, 2], '16:00', '16:50', 'Área externa', 10]
+  ],
+  buriti: [
+    ['futsal', 5, 7,  [1, 3], '17:00', '17:50', 'Quadra', 5],
+    ['futsal', 8, 11, [1, 3], '18:00', '18:50', 'Quadra', 3],
+    ['futsal', 12, 16, [1, 3], '19:00', '20:00', 'Quadra', 8],
+    ['parkour', 6, 9, [0, 2], '17:00', '17:50', 'Área externa', 6],
+    ['parkour', 10, 15, [0, 2], '18:00', '18:50', 'Área externa', 7],
+    ['parkour', 7, 12, [5],   '10:00', '11:30', 'Área externa', 9],
+    ['bale', 3, 5,    [1, 3], '16:00', '16:40', 'Salão', 4],
+    ['bale', 6, 9,    [1, 3], '17:00', '17:50', 'Salão', 6],
+    ['volei', 11, 16, [4],    '18:00', '19:30', 'Quadra', 8],
+    ['ga', 4, 7,      [0, 2], '16:00', '16:50', 'Salão', 5]
+  ],
+  jatoba: [
+    ['natacao', 3, 5, [0, 2], '09:00', '09:40', 'Piscina', 4],
+    ['natacao', 6, 10, [0, 2], '17:00', '17:50', 'Piscina', 6],
+    ['natacao', 6, 10, [1, 3], '17:00', '17:50', 'Piscina', 3],
+    ['ga', 5, 8,      [1, 3], '18:00', '18:50', 'Salão', 7],
+    ['ga', 9, 13,     [1, 3], '19:00', '19:50', 'Salão', 5],
+    ['gr', 6, 10,     [0, 2], '18:00', '18:50', 'Salão', 4],
+    ['judo', 4, 7,    [4],    '17:00', '18:00', 'Salão', 9],
+    ['judo', 8, 12,   [4],    '18:00', '19:15', 'Salão', 6],
+    ['funcional', 11, 16, [0, 2], '19:00', '19:50', 'Área externa', 8]
+  ],
+  sucupira: [
+    ['futsal', 6, 9,  [0, 2], '18:00', '18:50', 'Quadra', 5],
+    ['futsal', 6, 9,  [4],    '17:30', '19:00', 'Quadra', 7],
+    ['volei', 10, 13, [1, 3], '18:00', '18:50', 'Quadra', 6],
+    ['volei', 14, 17, [1, 3], '19:00', '20:00', 'Quadra', 4],
+    ['parkour', 8, 13, [5],   '09:00', '10:30', 'Área externa', 8],
+    ['bale', 4, 6,    [0, 2], '16:00', '16:50', 'Salão', 3],
+    ['judo', 6, 10,   [1, 3], '17:00', '17:50', 'Salão', 6]
+  ],
+  pequi: [
+    ['futsal', 4, 6,  [1, 3], '17:00', '17:50', 'Quadra', 6],
+    ['futsal', 7, 10, [1, 3], '18:00', '18:50', 'Quadra', 2],
+    ['funcional', 6, 9, [0, 2], '17:00', '17:50', 'Área externa', 8],
+    ['funcional', 10, 14, [0, 2], '18:00', '18:50', 'Área externa', 9],
+    ['gr', 5, 9,      [5],    '09:00', '10:30', 'Salão', 5],
+    ['ga', 6, 10,     [4],    '17:00', '18:20', 'Salão', 4]
+  ]
+};
+
+/* Valores de exemplo: são os do CDJ Educacional publicados no site atual */
+const PLANOS = {
+  mensal: { nome: 'Mensal', valor: 140, texto: 'Você paga o valor de cada mês, mais a taxa de matrícula.' },
+  anual:  { nome: 'Anual',  valor: 120, texto: 'Mensalidade menor. Cancelar antes do fim gera multa de 20% sobre o valor total do curso.' }
+};
+const TAXA_MATRICULA = 50;
+const descontoPorMatriculas = n => n < 2 ? 0 : (n - 1) * 5; // 2 = 5%, 3 = 10% e assim por diante
+
+const TURMAS = Object.entries(GRADE).flatMap(([condo, linhas]) => linhas.map((l, i) => ({
+  id: condo + '-' + i, condo, mod: l[0], min: l[1], max: l[2], dias: l[3], ini: l[4], fim: l[5], local: l[6], vagas: l[7]
+})));

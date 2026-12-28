@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Performance Esportiva para condomínios</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Turmas de futsal, natação, judô, balé e outras modalidades para crianças, dentro do condomínio. Veja o que cabe nos seus espaços e peça uma proposta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#semana">Ir para o simulador</a>
+
+<header class="topo" id="topo">
+  <div class="caixa">
+    <a class="logo" href="#topo" aria-label="Performance Esportiva, início"><img src="img/logo-azul.webp" width="512" height="134" alt="Performance Esportiva"></a>
+    <nav id="menu" aria-label="Principal">
+      <a href="#semana">Simulador</a>
+      <a href="#tarefas">Quem faz o quê</a>
+      <a href="#etapas">Etapas</a>
+      <a href="#pauta">Assembleia</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <button type="button" class="bt linha" data-contato>Pedir proposta</button>
+    <button type="button" class="bt-menu" id="btMenu" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"></button>
+  </div>
+</header>
+
+<main>
+  <section class="abre">
+    <div class="abre-texto">
+      <h1>Esporte para as crianças, dentro do condomínio</h1>
+      <p>A Performance Esportiva monta turmas infantis nos espaços que o prédio já tem.</p>
+      <div class="fx">
+        <button type="button" class="bt forte" data-contato>Pedir uma proposta</button>
+        <a class="bt claro" href="#semana">Simular a semana</a>
+      </div>
+      <div class="cabe" id="cabe" aria-live="polite"></div>
+    </div>
+    <div class="foto">
+      <div class="plano" id="plano">
+        <img src="img/aereo.webp" width="1800" height="1350" alt="Condomínio visto de cima, com quadra, piscina, salão e área externa" fetchpriority="high">
+        <svg viewBox="0 0 1300 975" aria-hidden="true" id="zonas"></svg>
+        <div id="pinos" role="group" aria-label="Espaços que o seu condomínio tem"></div>
+      </div>
+      <p class="convite">Toque nos espaços que vocês têm</p>
+    </div>
+  </section>
+
+  <section class="semana" id="semana">
+    <div class="caixa">
+      <div class="sem-topo">
+        <h2>Como ficaria uma semana aí</h2>
+        <p>Escolha o que faz sentido para os moradores. A grade se organiza sem juntar duas turmas no mesmo espaço.</p>
+      </div>
+      <div class="sem-grade">
+        <div class="controles" id="controles"></div>
+        <div>
+          <div class="quadro" id="quadro" tabindex="0" role="region" aria-label="Semana simulada"></div>
+          <p class="nota" id="sobra" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="uso" id="uso"></div>
+      <div class="sem-fim">
+        <p class="nota">Simulação para começar a conversa. Dias, idades e modalidades são confirmados depois da visita.</p>
+        <button type="button" class="bt forte" data-contato>Pedir proposta com esta semana</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="tarefas" id="tarefas">
+    <div class="faixa"><img src="img/turma.webp" width="1800" height="1013" alt="Professor conversa com uma turma de futsal sentada na quadra, com prédios ao fundo" loading="lazy"></div>
+    <div class="caixa">
+      <h2>A rotina das aulas fica com a gente</h2>
+      <div class="partes">
+        <div class="p1">
+          <h3>Performance</h3>
+          <ul>
+            <li>Separa as turmas por idade</li>
+            <li>Traz os professores</li>
+            <li>Mantém um coordenador para a unidade</li>
+            <li>Faz as matrículas e a cobrança</li>
+            <li>Atende as famílias</li>
+            <li>Organiza festivais e campeonatos</li>
+          </ul>
+        </div>
+        <div class="p2">
+          <h3>Condomínio</h3>
+          <ul>
+            <li>Autoriza o uso dos espaços</li>
+            <li>Combina dias e horários</li>
+            <li>Avisa os moradores</li>
+          </ul>
+        </div>
+        <div class="p3">
+          <h3>Famílias</h3>
+          <ul>
+            <li>Escolhem a turma no site</li>
+            <li>Pagam a mensalidade à Performance</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="etapas" id="etapas">
+    <div class="caixa et-grade">
+      <div class="et-foto">
+        <img src="img/salao.webp" width="1300" height="975" alt="Salão de condomínio com tatame azul e laranja e barra de balé" loading="lazy">
+      </div>
+      <div>
+        <h2>Da conversa à primeira aula</h2>
+        <div class="fx" id="papeis" role="group" aria-label="Ver etapas para"></div>
+        <ol id="passos"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="pauta" id="pauta">
+    <div class="caixa pa-grade">
+      <div>
+        <h2>O texto da pauta já sai pronto</h2>
+        <p>Ele usa os espaços e horários que você marcou no simulador. Copie, ajuste e envie com a convocação.</p>
+        <label for="nomeCondo">Nome do condomínio</label>
+        <input class="ent" id="nomeCondo" autocomplete="organization" placeholder="Ex.: Residencial das Flores">
+        <button type="button" class="bt linha" id="copiar"></button>
+        <p class="nota">É um modelo. Confira a convenção e o regimento interno com a administradora ou com o jurídico antes de usar.</p>
+      </div>
+      <div class="papel" id="papel" tabindex="0" role="region" aria-label="Texto da pauta"></div>
+    </div>
+  </section>
+
+  <section class="quem" id="quem">
+    <div class="caixa">
+      <div class="qu-topo">
+        <h2>Quem vai entrar no seu condomínio</h2>
+        <p>A Performance tem mais de 10 anos de experiência com esporte para crianças e adolescentes. Foi fundada por Carlos Roberto Alves Teles e Eduardo Silva Leite.</p>
+      </div>
+      <div class="fotos">
+        <figure><img src="img/equipe.webp" width="744" height="562" alt="Três profissionais da Performance em um festival" loading="lazy"><figcaption>Equipe em dia de festival</figcaption></figure>
+        <figure><img src="img/volei.webp" width="581" height="319" alt="Partida de vôlei em quadra coberta" loading="lazy"><figcaption>Jogo de vôlei</figcaption></figure>
+        <figure><img src="img/quadra.webp" width="550" height="326" alt="Turma de futsal reunida com os professores na quadra" loading="lazy"><figcaption>Conversa com a turma de futsal</figcaption></figure>
+      </div>
+      <dl class="escolas">
+        <dt>Escolas parceiras</dt>
+        <dd>CDJ<span>Vicente Pires</span></dd>
+        <dd>Ávidus<span>Sudoeste</span></dd>
+        <dd>Maple Bear<span>Sudoeste</span></dd>
+        <dd>Dó Ré Mi<span>Águas Claras</span></dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="duvidas" id="duvidas">
+    <div class="caixa duv-grade">
+      <h2>O que o síndico precisa saber antes</h2>
+      <div class="faq">
+        <details open><summary>Precisa passar por assembleia?</summary><p>Depende da convenção e do regimento interno, que dizem como as áreas comuns podem ser usadas e quem autoriza. O Código Civil garante aos condôminos o uso das partes comuns (art. 1.335) e dá ao síndico a tarefa de fazer cumprir a convenção e o regimento (art. 1.348). <a href="https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm" target="_blank" rel="noopener">Ler o Código Civil</a></p></details>
+        <details><summary>Quem paga pelas aulas?</summary><p>As famílias dos alunos pagam a mensalidade à Performance. Se houver alguma condição para o condomínio, ela vem escrita na proposta.</p></details>
+        <details><summary>Os moradores ficam sem a quadra?</summary><p>As aulas ocupam só os horários combinados com o condomínio. O <a href="#semana">simulador</a> mostra quantas horas por semana cada espaço ficaria em uso.</p></details>
+        <details><summary>Que documentos devo pedir antes de começar?</summary><p>Peça um contrato com horários e responsabilidades e o registro no CREF dos profissionais de Educação Física, exigido pela <a href="https://planalto.gov.br/ccivil_03/leis/L9696.htm" target="_blank" rel="noopener">Lei 9.696/1998</a>. Peça também certidões de antecedentes criminais de quem trabalha com as crianças. O ECA exige essas certidões de estabelecimentos educacionais e similares (<a href="https://legis.senado.leg.br/norma/38157392/publicacao/38158500" target="_blank" rel="noopener">art. 59-A</a>).</p></details>
+        <details><summary>E se o condomínio não tiver quadra?</summary><p>Judô, balé e ginástica podem funcionar em um salão. Funcional e parkour podem usar a área externa. A visita mostra o que é viável em cada lugar.</p></details>
+        <details><summary>Sou morador. Consigo levar a ideia ao síndico?</summary><p>Sim. Monte a semana no simulador, copie o <a href="#pauta">texto da pauta</a> e mande para o síndico ou para o conselho.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="caixa">
+    <div class="convoca">
+      <h2>Conte quais espaços vocês têm</h2>
+      <button type="button" class="bt forte" data-contato>Pedir uma proposta</button>
+    </div>
+    <div class="rod-grade">
+      <img src="img/logo-branco.webp" width="512" height="134" alt="Performance Esportiva">
+      <p>(61) 99366-2472<br>(61) 99526-3146<br>performancerecreativa@gmail.com</p>
+      <p>Seu condomínio já tem aulas?<br><a href="../matriculas/">Matricular meu filho</a></p>
+      <button type="button" class="bt claro" data-contato><span id="icZap"></span>Falar no WhatsApp</button>
+    </div>
+    <div class="rod-fim"><p>Protótipo. As fotos do condomínio visto de cima, da turma na quadra com prédios ao fundo e do salão são ilustrativas, feitas com IA. Nenhum dado é enviado.</p><p>Desenvolvido por Concept Agência Digital</p></div>
+  </div>
+</footer>
+
+<dialog id="contato" aria-labelledby="ctTitulo"></dialog>
+<script src="icones.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
