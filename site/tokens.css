@@ -1,0 +1,29 @@
+/* Performance Esportiva · versão 2 · tokens do site das escolas */
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.9375rem; --text-sm: 1rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display: clamp(3rem, 6.4vw, 6.75rem); --text-display-s: clamp(2.5rem, 4.6vw, 4.5rem);
+  --text-section: clamp(2.5rem, 4.4vw, 4.75rem); --text-title: clamp(1.5rem, 1.2vw + 1rem, 2rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.3125rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 520ms;
+  --color-error: #b3261e; --color-success: #0f7a55;
+  --container: 1320px; --gutter: clamp(20px, 4vw, 56px); --gap-columns: 32px; --section-gap-s: 88px; --section-gap: 128px; --section-gap-l: 160px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  /* cores lidas do site performance.esp.br e do logotipo */
+  --color-paper: #fcfeff; --color-paper-2: #eaf5f9; --color-paper-3: #d3ebf3;
+  --color-card: #ffffff; --color-ink: #06213a; --color-ink-2: #0c3352; --color-muted: #4b6074;
+  --color-rule: #cddbe4; --color-field: #7a8fa1;
+  --color-accent: #ff7a1a; --color-accent-2: #ff9a4d; --color-accent-ink: #06213a; --color-accent-deep: #b44700;
+  --color-brand: #0f6d8c; --color-sky: #7fd3ea; --color-green: #1f9d6b; --color-sand: #f2c078; --color-green-soft: #a8e0c4;
+  --color-focus: #0f6d8c;
+  --font-display: "League Spartan", "Arial Narrow", ui-sans-serif, sans-serif; --font-body: "Outfit", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
+  --display-weight: 700;
+  --radius-card: 22px; --radius-in: 14px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: 0 24px 60px -28px color-mix(in oklab, var(--color-ink) 45%, transparent);
+  --tracking-display: -0.035em;
+  --menor: 0.9375rem;
+}
+@media (max-width: 44rem) {
+  /* no celular nada fica abaixo de 18px */
+  :root { --text-xs: 1.125rem; --text-sm: 1.125rem; --text-md: 1.125rem; --text-lg: 1.25rem; --menor: 1.125rem; --section-gap-s: 56px; --section-gap: 80px; --section-gap-l: 96px; --gap-columns: 16px; --radius-card: 18px; }
+}

@@ -21,7 +21,7 @@ section::after{content:"";position:absolute;inset:0;background:linear-gradient(#
 section:hover img{transform:scale(1.05)}
 section>div{position:relative;z-index:1}
 h2{font:600 clamp(34px,4vw,60px)/1 "Barlow Condensed",sans-serif;margin-bottom:10px}
-nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+nav{display:flex;flex-wrap:wrap;gap:12px}section nav{margin-top:22px}
 a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;font-weight:500;text-decoration:none;transition:background .2s,color .2s}
 .v2{background:#ff7a1a;color:#06213a}.v2:hover{background:#ff9444}
 .v1{color:#fff;border:1px solid #ffffffb3}.v1:hover{background:#fff;color:#06213a}
@@ -31,7 +31,7 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </style>
 </head>
 <body>
-<header><img src="matriculas/img/logo-branco.webp" width="512" height="134" alt="Performance Esportiva"><a class="v1" href="inicio-v2/">Página inicial da versão 2</a></header>
+<header><img src="matriculas/img/logo-branco.webp" width="512" height="134" alt="Performance Esportiva"><nav aria-label="Outras páginas"><a class="v1" href="site/">Novo site das escolas</a><a class="v1" href="inicio-v2/">Página inicial da versão 2</a></nav></header>
 <h1>Protótipos da Performance Esportiva</h1>
 <main>
 <section><img src="matriculas/img/natacao.webp" alt=""><div><h2>Matrículas</h2><p>Para as famílias: escolher a turma e fazer o cadastro</p>
