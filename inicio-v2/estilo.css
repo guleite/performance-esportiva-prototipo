@@ -1,0 +1,121 @@
+/* Hallmark · shape: Duas portas (título em cima, duas entradas grandes lado a lado) · genre: playful · theme: brand · redesign: full
+ * paper: oklch(99.6% 0.003 230) · accent: oklch(73% 0.18 52) · display: League Spartan · body: Outfit · hero: título e uma frase sobre azul claro, com as duas portas ocupando o resto da tela · nav: cápsula flutuante · footer: faixa marinho de duas colunas · signature: duas portas grandes, uma marinho com fita de fotos em movimento e uma laranja com a foto aérea inclinada
+ * axes: light/geometric-sans/warm · posture: color-block · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: página curta por natureza, então as duas portas carregam todo o peso visual */
+/* Hallmark · waive 23 · o laranja pinta só a porta dos condomínios, uma das duas escolhas da página · a postura é de blocos de cor: cada porta é um bloco inteiro, marinho ou laranja */
+/* Hallmark · waive 44c · as fotos ficam dentro das portas, abaixo do título · o título apresenta as duas portas e as fotos pertencem a cada uma delas */
+/* Hallmark · dismissed 77 · página de entrada: só divide o caminho entre as duas páginas completas */
+/* Hallmark · answered F7 · a cápsula do menu é o próprio controle de navegação, igual nas outras duas páginas */
+@import url("./tokens.css");
+@import url("./base.css");
+
+/* ---------- base da página ---------- */
+html { scroll-behavior: smooth; scroll-padding-top: 104px; }
+body { font-size: var(--text-md); }
+h1, h2, h3 { line-height: 0.95; }
+h3 { letter-spacing: -0.02em; line-height: 1.05; }
+button { cursor: pointer; color: inherit; }
+input, select, textarea { color: inherit; }
+.caixa { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: var(--gutter); }
+.pular { position: absolute; left: 12px; top: 8px; transform: translateY(-300%); background: var(--color-ink); color: var(--color-paper); padding: var(--space-sm) 20px; z-index: var(--z-tooltip); border-radius: var(--radius-in); }
+.pular:focus { transform: none; }
+.i { width: 1.3em; height: 1.3em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.erro { color: var(--color-error); font-size: var(--menor); }
+.nota { font-size: var(--menor); color: var(--color-muted); }
+.dica { font-size: var(--menor); color: var(--color-muted); margin-top: var(--space-xs); }
+.dica.bom { color: var(--color-success); font-weight: 500; }
+[tabindex="-1"]:focus-visible { outline: none; }
+.fx { display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; }
+.rot, label { font-size: var(--menor); font-weight: 500; display: block; margin-bottom: var(--space-xs); }
+
+/* entrada das seções: só com script, e o conteúdo nunca depende dela */
+
+/* ---------- botões ---------- */
+.bt { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: 1.5px solid transparent; border-radius: var(--radius-pill); background: none; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background-color var(--dur-short), color var(--dur-short), border-color var(--dur-short), transform var(--dur-short) var(--ease-out); }
+.bt:active { transform: scale(0.97); }
+.bt:disabled { opacity: 0.45; cursor: not-allowed; }
+.grande { min-height: 52px; padding: 0 32px; font-size: var(--text-lg); }
+.forte { background: var(--color-accent); color: var(--color-accent-ink); }
+.forte:hover { background: var(--color-accent-2); transform: translateY(-2px); }
+.linha { border-color: var(--color-ink); }
+.linha:hover { background: var(--color-ink); color: var(--color-paper); }
+.claro { border-color: color-mix(in oklab, var(--color-paper) 60%, transparent); color: var(--color-paper); }
+.claro:hover { background: var(--color-paper); color: var(--color-ink); }
+.solto { padding: 0 var(--space-xs); min-height: 44px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.solto:hover { color: var(--color-brand); }
+
+.ficha { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-md); border: 1.5px solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper); font-size: var(--menor); font-weight: 500; white-space: nowrap; transition: background-color var(--dur-short), color var(--dur-short), border-color var(--dur-short), transform var(--dur-micro); }
+.ficha:hover { border-color: var(--color-ink); }
+.ficha:active { transform: scale(0.96); }
+.ficha[aria-pressed="true"], .ficha[aria-checked="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+.ficha .mini { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; margin-left: calc(var(--space-sm) * -1); }
+
+/* ---------- topo: cápsula flutuante ---------- */
+.topo { position: fixed; inset: 0 0 auto; z-index: var(--z-sticky-nav); padding: var(--space-md) var(--gutter) 0; pointer-events: none; }
+.topo-in { pointer-events: auto; position: relative; max-width: calc(var(--container) - 2 * var(--gutter)); margin-inline: auto; display: flex; align-items: center; gap: var(--space-xs); padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-lg); background: color-mix(in oklab, var(--color-paper) 94%, transparent); backdrop-filter: blur(14px); border-radius: var(--radius-pill); box-shadow: 0 10px 40px -18px color-mix(in oklab, var(--color-ink) 55%, transparent); transition: box-shadow var(--dur-short); }
+.logo img { width: 164px; }
+.topo nav { display: flex; gap: var(--space-3xs); margin-inline: auto; }
+.topo nav a { padding: var(--space-sm) var(--space-md); border-radius: var(--radius-pill); text-decoration: none; font-size: var(--menor); font-weight: 500; transition: background-color var(--dur-short); }
+.topo nav a:hover { background: var(--color-paper-2); }
+
+footer { --color-focus: var(--color-accent); }
+.escuro { background: var(--color-ink); color: var(--color-paper); }
+
+/* ---------- abertura e as duas portas ---------- */
+.abre { background: var(--color-paper-2); padding: 112px 0 var(--space-xl); min-height: 100svh; display: grid; align-items: center; }
+.abre-texto { display: flex; justify-content: space-between; align-items: end; gap: var(--space-lg) var(--space-xl); flex-wrap: wrap; }
+.abre h1 { font-size: clamp(2.25rem, 4.2vw, 4rem); max-width: 12.5em; text-wrap: balance; }
+.abre .lead { flex: 1 1 280px; max-width: 30ch; color: var(--color-muted); padding-bottom: var(--space-xs); }
+.portas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); margin-top: var(--space-lg); }
+.porta { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: clamp(400px, 54svh, 560px); border-radius: 34px; overflow: hidden; text-decoration: none; transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out); }
+.porta:hover { transform: translateY(-8px); box-shadow: var(--shadow-card); }
+.porta:active { transform: translateY(-2px); }
+.porta:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
+.familia { background: var(--color-ink); color: var(--color-paper); }
+.predio { background: var(--color-accent); color: var(--color-ink); --color-focus: var(--color-ink); }
+.porta-texto { padding: var(--space-lg) var(--space-xl) var(--space-xl); display: grid; gap: var(--space-sm); justify-items: start; }
+.porta h2 { font-size: clamp(1.75rem, 2.6vw, 2.75rem); max-width: 14ch; }
+.porta p { max-width: 38ch; }
+.familia p { color: color-mix(in oklab, var(--color-paper) 84%, var(--color-ink)); }
+.porta .bt { margin-top: var(--space-xs); }
+.porta:hover .forte { background: var(--color-accent-2); }
+.porta:hover .escuro { background: var(--color-ink-2); }
+.fita { margin: var(--space-xl) -12% 0; transform: rotate(-5deg); }
+.fita .trilho { display: flex; gap: var(--space-md); width: max-content; animation: anda 60s linear infinite; }
+.fita img { width: 190px; height: 132px; object-fit: cover; border-radius: 18px; flex: none; }
+@keyframes anda { to { transform: translateX(calc(-50% - 8px)); } }
+.predio { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: end; }
+.predio .porta-texto { grid-column: 1; grid-row: 1; padding-right: var(--space-sm); }
+.aerea { grid-column: 2; grid-row: 1; align-self: center; margin-right: -12%; aspect-ratio: 4 / 3.4; border-radius: 26px; overflow: hidden; transform: rotate(6deg); box-shadow: var(--shadow-card); }
+.aerea img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- rodapé ---------- */
+footer { background: var(--color-ink); color: var(--color-paper); padding: var(--space-2xl) 0 28px; }
+.rod-grade { display: flex; justify-content: space-between; align-items: center; gap: var(--space-xl); flex-wrap: wrap; }
+.rod-grade img { width: 210px; }
+footer p { font-size: var(--menor); line-height: 1.8; }
+.rod-fim { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: 1px solid color-mix(in oklab, var(--color-paper) 16%, transparent); }
+.rod-fim p { color: color-mix(in oklab, var(--color-paper) 70%, var(--color-ink)); line-height: 1.5; max-width: 70ch; }
+
+@media (max-width: 1020px) {
+  .predio { display: flex; }
+  .predio .porta-texto { padding-right: var(--space-xl); }
+  .aerea { align-self: flex-end; width: 74%; margin: var(--space-lg) -4% 0 0; aspect-ratio: 4 / 2.6; }
+  .porta-texto { padding-inline: var(--space-lg); }
+  .predio .porta-texto { padding-right: var(--space-lg); }
+}
+@media (max-width: 760px) {
+  .logo img { width: 132px; }
+  .topo-in { padding-left: var(--space-md); }
+  .topo nav a { padding: var(--space-xs) var(--space-sm); }
+  .abre { padding-top: 104px; min-height: 0; display: block; }
+  .portas { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
+  .porta { min-height: 0; border-radius: 26px; }
+  .porta-texto, .predio .porta-texto { padding: var(--space-lg) 20px; }
+  .fita { margin: var(--space-lg) -20% 0; }
+  .fita img { width: 170px; height: 124px; }
+  .aerea { width: 70%; margin: var(--space-lg) 4% 0 0; }
+  .porta .bt { white-space: normal; text-align: center; padding-block: var(--space-xs); }
+}
+@media (max-width: 460px) { .topo nav { display: none; } .topo-in { justify-content: center; padding-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .fita .trilho { animation: none; } }

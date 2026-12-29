@@ -72,7 +72,7 @@ section { padding-block: var(--section-gap); position: relative; }
 /* ---------- abertura: foto aérea para marcar os espaços ---------- */
 .abre { background: var(--color-paper-2); padding: 124px 0 56px; overflow: hidden; min-height: min(100svh, 880px); display: grid; align-items: center; }
 .abre-grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; }
-.abre h1 { font-size: clamp(2.75rem, 5.2vw, 5.5rem); max-width: 11ch; }
+.abre h1 { font-size: clamp(2.25rem, 4vw, 4.5rem); max-width: 16ch; }
 .abre .lead { margin-top: 20px; max-width: 32ch; color: var(--color-muted); }
 .abre-texto > .fx { margin-top: 28px; gap: var(--space-sm); }
 .cabe { margin-top: 32px; min-height: 150px; }
@@ -310,3 +310,6 @@ dialog[open] { animation: abre 0.45s var(--ease-out); }
   html { scroll-behavior: auto; }
   .js .surge { opacity: 1; transform: none; }
 }
+
+/* título celular */
+@media (max-width: 44rem) { .abre h1 { max-width: none; } }

@@ -106,7 +106,7 @@ function desenharResultado() {
     r.innerHTML = `<div class="condos">${CONDOMINIOS.map(c => {
       const ts = TURMAS.filter(t => t.condo === c.id);
       const capa = c.capa || [...new Set(ts.map(t => t.mod))].slice(0, 2);
-      return `<button type="button" class="condo surge" data-condo="${c.id}">${capa.map((m, i) => `<img class="f${i}" src="img/${MODALIDADES[m].foto}" alt="" loading="lazy" style="object-position:${MODALIDADES[m].foco}">`).join('')}<span class="bairro">${esc(c.bairro)}</span><span class="cd"><b>${esc(c.nome)}</b><small>${new Set(ts.map(t => t.mod)).size} modalidades, ${ts.length} turmas</small><span class="ver">Ver turmas ${ic('seta')}</span></span></button>`;
+      return `<button type="button" class="condo surge" data-condo="${c.id}">${capa.map((m, i) => `<img class="f${i}" src="img/${MODALIDADES[m].foto}" alt="" loading="lazy" style="object-position:${MODALIDADES[m].foco}">`).join('')}<span class="bairro">${esc(c.bairro)}</span><span class="cd"><b>${esc(c.nome)}</b><small>${new Set(ts.map(t => t.mod)).size} atividades, ${ts.length} turmas</small><span class="ver">Ver turmas ${ic('seta')}</span></span></button>`;
     }).join('')}</div>`;
     return;
   }
@@ -149,7 +149,7 @@ function desenharBandeja() {
 
 function previa() {
   const l = st.condo ? doCondo() : TURMAS.filter(naIdade), m = new Set(l.map(t => t.mod)).size;
-  $('#previa').textContent = !l.length ? 'Sem turmas nessa idade.' : `${l.length} ${l.length > 1 ? 'turmas' : 'turma'} em ${m} ${m > 1 ? 'modalidades' : 'modalidade'}`;
+  $('#previa').textContent = !l.length ? 'Sem turmas nessa idade.' : `${l.length} ${l.length > 1 ? 'turmas' : 'turma'} em ${m} ${m > 1 ? 'atividades' : 'atividade'}`;
 }
 function atualizar() {
   $$('.combo,.regua').forEach(e => e.atualizar?.());
@@ -244,7 +244,7 @@ const TELA = [
     ${outros.length && !al.nome ? `<div class="aviso">${ic('info')}<div>É alguém que você já cadastrou?<div class="fx">${outros.map(x => `<button type="button" class="ficha" data-copia="${st.itens.indexOf(x)}">${esc(x.aluno.nome)}</button>`).join('')}</div></div></div>` : ''}
     <div class="campos">${campo(p + 'nome', 'Nome completo do aluno', { t: 'nome', w: 'c4' })}${campo(p + 'nasc', 'Data de nascimento', { t: 'aluno', type: 'date', w: 'c2' })}</div><div id="idadeAluno"></div>
     <div class="campos">${campo(p + 'escola', 'Escola')}${campo(p + 'serie', 'Ano escolar', { ops: ['Educação infantil', '1º ano', '2º ano', '3º ano', '4º ano', '5º ano', '6º ano', '7º ano', '8º ano', '9º ano', 'Ensino médio'] })}
-    ${fichas(p + 'exp', 'Já praticou essa modalidade?', [['nunca', 'Nunca'], ['pouco', 'Um pouco'], ['treina', 'Já treina']])}</div>
+    ${fichas(p + 'exp', 'Já praticou essa atividade?', [['nunca', 'Nunca'], ['pouco', 'Um pouco'], ['treina', 'Já treina']])}</div>
     <h3>Saúde e segurança</h3><div class="campos" style="margin-top:0">
     ${fichas(p + 'saude', 'Tem alergia, condição de saúde, uso de medicação ou necessidade de apoio?', [['nao', 'Não'], ['sim', 'Sim']])}
     ${al.saude === 'sim' ? campo(p + 'saudeTxt', 'O que o professor precisa saber', { t: 'cheio', area: 1, w: 'c6' }) : ''}

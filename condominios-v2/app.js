@@ -82,12 +82,12 @@ function desenhar() {
   const cabem = espacos().flatMap(modsDe);
   /* até 7 nomes, revezando entre os espaços; o resto fica no simulador */
   const fila = [0, 1, 2, 3, 4, 5, 6, 7, 8].flatMap(n => espacos().map(e => modsDe(e)[n]).filter(Boolean)), mostra = fila.slice(0, 7), resto = fila.length - mostra.length;
-  $('#cabe').innerHTML = cabem.length ? `<p>Nesses espaços ${cabem.length === 1 ? 'cabe' : 'cabem'}</p><ul>${mostra.map((m, i) => `<li style="animation-delay:${i * 45}ms"><img src="img/${m}.webp" alt="" width="56" height="56">${MODS[m].nome}</li>`).join('')}</ul>${resto ? `<a href="#semana">e mais ${resto} no simulador</a>` : ''}` : '<p>Marque um espaço na foto para ver as modalidades que cabem nele.</p>';
+  $('#cabe').innerHTML = cabem.length ? `<p>Nesses espaços ${cabem.length === 1 ? 'cabe' : 'cabem'}</p><ul>${mostra.map((m, i) => `<li style="animation-delay:${i * 45}ms"><img src="img/${m}.webp" alt="" width="56" height="56">${MODS[m].nome}</li>`).join('')}</ul>${resto ? `<a href="#semana">e mais ${resto} no simulador</a>` : ''}` : '<p>Marque um espaço na foto para ver as atividades que cabem nele.</p>';
 
   const ficha = (d, v, on, t) => `<button type="button" class="ficha" data-${d}="${v}" aria-pressed="${on}">${t}</button>`;
   $('#controles').innerHTML = [
     ['Espaços', Object.keys(ESPACOS).map(e => ficha('esp', e, st.esp.includes(e), ESPACOS[e].nome))],
-    ['Modalidades', cabem.length ? espacos().map(e => `<small>${ESPACOS[e].nome}</small><div class="fx">${modsDe(e).map(m => ficha('mod', m, !st.fora.includes(m), MODS[m].nome)).join('')}</div>`) : ['<span class="nota">Marque um espaço primeiro.</span>'], 1],
+    ['Atividades', cabem.length ? espacos().map(e => `<small>${ESPACOS[e].nome}</small><div class="fx">${modsDe(e).map(m => ficha('mod', m, !st.fora.includes(m), MODS[m].nome)).join('')}</div>`) : ['<span class="nota">Marque um espaço primeiro.</span>'], 1],
     ['Idade das crianças', IDADES.map((t, i) => ficha('idade', i, st.id.includes(i), t))],
     ['Quando pode ter aula', Object.keys(TURNOS).map(t => ficha('turno', t, st.turno === t, TURNOS[t].nome))]
   ].map(([t, b, solto]) => `<div role="group" aria-label="${t}"><b>${t}</b>${solto ? b.join('') : `<div class="fx">${b.join('')}</div>`}</div>`).join('');
@@ -96,7 +96,7 @@ function desenhar() {
   $('#quadro').innerHTML = aulas.length ? DIAS.map((d, n) => {
     const l = aulas.filter(a => a.d === n).sort((a, b) => a.h - b.h);
     return `<div class="dia"><h3>${d}</h3>${l.map((a, i) => `<div class="aula ${a.e}" style="animation-delay:${i * 40}ms"><small>${a.h}h às ${a.h}h${MIN}</small><strong>${MODS[a.m].nome}</strong><small>${IDADES[a.i]}</small><small>${ESPACOS[a.e].nome}</small></div>`).join('') || '<p class="livre">Sem aulas</p>'}</div>`;
-  }).join('') : '<p class="vazia">Nada marcado por enquanto. Escolha pelo menos um espaço, uma modalidade e uma idade.</p>';
+  }).join('') : '<p class="vazia">Nada marcado por enquanto. Escolha pelo menos um espaço, uma atividade e uma idade.</p>';
   $('#sobra').textContent = sobra.length ? `${sobra.length === 1 ? 'Uma turma não coube' : sobra.length + ' turmas não couberam'} nesse horário. Dá para usar outro período do dia.` : '';
 
   const total = DIAS.length * VAGAS * 60;
@@ -110,9 +110,9 @@ function desenhar() {
 function pauta() {
   const { aulas } = montar(), e = espacos().filter(x => aulas.some(a => a.e === x)), m = [...new Set(aulas.map(a => a.m))], i = [...new Set(aulas.map(a => a.i))].sort();
   const nome = st.condo.trim() || '[nome do condomínio]';
-  if (!aulas.length) return ['Uso de espaços comuns para aulas esportivas infantis', 'Marque espaços, modalidades e idades no simulador para completar este texto.'];
+  if (!aulas.length) return ['Uso de espaços comuns para atividades extracurriculares infantis', 'Marque espaços, atividades e idades no simulador para completar este texto.'];
   const hs = aulas.map(a => a.h);
-  return ['Uso de espaços comuns para aulas esportivas infantis',
+  return ['Uso de espaços comuns para atividades extracurriculares infantis',
     `Proposta de autorização de uso ${juntar(e.map(x => ESPACOS[x].de))} do ${nome} para aulas de ${juntar(m.map(x => MODS[x].nome.toLowerCase()))}, destinadas a crianças e adolescentes de ${IDADES[i[0]].split(' ')[0]} a ${IDADES[i.at(-1)].split(' ')[2]} anos, ministradas pela Performance Esportiva.`,
     `Horário proposto: de segunda a quinta-feira, entre ${Math.min(...hs)}h e ${Math.max(...hs)}h${MIN}. Uso estimado por semana: ${juntar(e.map(x => `${tempo(aulas.filter(a => a.e === x).length * MIN)} ${ESPACOS[x].em}`))}.`,
     'As matrículas e as mensalidades são contratadas e pagas pelas famílias, diretamente com a empresa.',

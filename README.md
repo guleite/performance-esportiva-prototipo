@@ -3,6 +3,7 @@
 - `matriculas/`: site de matrículas em condomínios. Condomínios, turmas, vagas e valores ficam em `matriculas/dados.js`.
 - `condominios/`: landing page para síndicos e administradoras.
 - `matriculas-v2/` e `condominios-v2/`: versão 2 das duas páginas, com novo desenho.
+- `inicio-v2/`: página inicial da versão 2, que leva às duas páginas.
 - `index.html`: página de entrada com links para as duas versões.
 
 HTML, CSS e JavaScript puros, sem etapa de build.
