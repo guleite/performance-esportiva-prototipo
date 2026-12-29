@@ -1,11 +1,10 @@
 /* Hallmark · shape: Duas portas (título em cima, duas entradas grandes lado a lado) · genre: playful · theme: brand · redesign: full
- * paper: oklch(99.6% 0.003 230) · accent: oklch(73% 0.18 52) · display: League Spartan · body: Outfit · hero: título e uma frase sobre azul claro, com as duas portas ocupando o resto da tela · nav: cápsula flutuante · footer: faixa marinho de duas colunas · signature: duas portas grandes, uma marinho com fita de fotos em movimento e uma laranja com a foto aérea inclinada
+ * paper: oklch(99.6% 0.003 230) · accent: oklch(73% 0.18 52) · display: League Spartan · body: Outfit · hero: título e uma frase sobre azul claro, com as duas portas ocupando o resto da tela · nav: só o logotipo, sem menu · footer: faixa marinho de duas colunas · signature: duas portas grandes, uma marinho com fita de fotos em movimento e uma laranja com a foto aérea inclinada
  * axes: light/geometric-sans/warm · posture: color-block · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: página curta por natureza, então as duas portas carregam todo o peso visual */
 /* Hallmark · waive 23 · o laranja pinta só a porta dos condomínios, uma das duas escolhas da página · a postura é de blocos de cor: cada porta é um bloco inteiro, marinho ou laranja */
 /* Hallmark · waive 44c · as fotos ficam dentro das portas, abaixo do título · o título apresenta as duas portas e as fotos pertencem a cada uma delas */
 /* Hallmark · dismissed 77 · página de entrada: só divide o caminho entre as duas páginas completas */
-/* Hallmark · answered F7 · a cápsula do menu é o próprio controle de navegação, igual nas outras duas páginas */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -50,19 +49,16 @@ input, select, textarea { color: inherit; }
 .ficha[aria-pressed="true"], .ficha[aria-checked="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
 .ficha .mini { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; margin-left: calc(var(--space-sm) * -1); }
 
-/* ---------- topo: cápsula flutuante ---------- */
-.topo { position: fixed; inset: 0 0 auto; z-index: var(--z-sticky-nav); padding: var(--space-md) var(--gutter) 0; pointer-events: none; }
-.topo-in { pointer-events: auto; position: relative; max-width: calc(var(--container) - 2 * var(--gutter)); margin-inline: auto; display: flex; align-items: center; gap: var(--space-xs); padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-lg); background: color-mix(in oklab, var(--color-paper) 94%, transparent); backdrop-filter: blur(14px); border-radius: var(--radius-pill); box-shadow: 0 10px 40px -18px color-mix(in oklab, var(--color-ink) 55%, transparent); transition: box-shadow var(--dur-short); }
-.logo img { width: 164px; }
-.topo nav { display: flex; gap: var(--space-3xs); margin-inline: auto; }
-.topo nav a { padding: var(--space-sm) var(--space-md); border-radius: var(--radius-pill); text-decoration: none; font-size: var(--menor); font-weight: 500; transition: background-color var(--dur-short); }
-.topo nav a:hover { background: var(--color-paper-2); }
+/* ---------- topo: só o logotipo ---------- */
+.topo { position: absolute; inset: 0 0 auto; z-index: var(--z-sticky-nav); padding: var(--space-lg) var(--gutter) 0; }
+.topo-in { max-width: calc(var(--container) - 2 * var(--gutter)); margin-inline: auto; display: flex; align-items: center; }
+.logo img { width: 190px; }
 
 footer { --color-focus: var(--color-accent); }
 .escuro { background: var(--color-ink); color: var(--color-paper); }
 
 /* ---------- abertura e as duas portas ---------- */
-.abre { background: var(--color-paper-2); padding: 112px 0 var(--space-xl); min-height: 100svh; display: grid; align-items: center; }
+.abre { background: var(--color-paper-2); padding: 104px 0 var(--space-xl); min-height: 100svh; display: grid; align-items: center; }
 .abre-texto { display: flex; justify-content: space-between; align-items: end; gap: var(--space-lg) var(--space-xl); flex-wrap: wrap; }
 .abre h1 { font-size: clamp(2.25rem, 4.2vw, 4rem); max-width: 12.5em; text-wrap: balance; }
 .abre .lead { flex: 1 1 280px; max-width: 30ch; color: var(--color-muted); padding-bottom: var(--space-xs); }
@@ -105,9 +101,7 @@ footer p { font-size: var(--menor); line-height: 1.8; }
   .predio .porta-texto { padding-right: var(--space-lg); }
 }
 @media (max-width: 760px) {
-  .logo img { width: 132px; }
-  .topo-in { padding-left: var(--space-md); }
-  .topo nav a { padding: var(--space-xs) var(--space-sm); }
+  .logo img { width: 156px; }
   .abre { padding-top: 104px; min-height: 0; display: block; }
   .portas { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
   .porta { min-height: 0; border-radius: 26px; }
@@ -117,5 +111,4 @@ footer p { font-size: var(--menor); line-height: 1.8; }
   .aerea { width: 70%; margin: var(--space-lg) 4% 0 0; }
   .porta .bt { white-space: normal; text-align: center; padding-block: var(--space-xs); }
 }
-@media (max-width: 460px) { .topo nav { display: none; } .topo-in { justify-content: center; padding-left: 0; } }
 @media (prefers-reduced-motion: reduce) { .fita .trilho { animation: none; } }
