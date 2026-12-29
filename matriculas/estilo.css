@@ -164,6 +164,7 @@ input[type=checkbox],input[type=radio]{width:22px;height:22px;accent-color:var(-
 .peca{position:relative;border:0;padding:0;border-radius:var(--r);overflow:hidden;background:var(--quadra);color:var(--branco);text-align:left}
 .peca:nth-child(1){grid-column:span 2;grid-row:span 2}
 .peca:nth-child(4){grid-row:span 2}
+.peca:nth-child(13){grid-column:3/span 2;grid-row:span 2}
 .peca img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--curva)}
 .peca:nth-child(4) img{object-position:50% 10%}
 .peca:hover img{transform:scale(1.05)}
@@ -345,6 +346,7 @@ dialog[open]{animation:abrir .3s var(--curva)}
   .semana .nada{margin-bottom:12px}
   .mods,.valores{padding:60px 0}
   .mosaico{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}
+  .peca:nth-child(13){grid-column:span 2}
   .peca b{font-size:23px;padding:9px 13px 8px 12px}
   .peca .i{width:58px;height:58px}
   .planos{grid-template-columns:1fr}

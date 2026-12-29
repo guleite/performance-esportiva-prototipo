@@ -33,6 +33,7 @@ const MODALIDADES = {
   circo:     { nome: 'Circo',              foto: 'circo.webp',     foco: '50% 35%', texto: 'Malabares, equilíbrio e acrobacias de solo.' },
   capoeira:  { nome: 'Capoeira',           foto: 'capoeira.webp',  foco: '50% 45%', texto: 'Ginga, esquiva, música e roda.' },
   skate:     { nome: 'Skate',              foto: 'skate.webp',     foco: '50% 35%', texto: 'Remada, equilíbrio e as primeiras manobras.' },
+  tenis:     { nome: 'Tênis',              foto: 'tenis.webp',     foco: '42% 30%', texto: 'Forehand, backhand, saque e troca de bolas.' },
   beach:     { nome: 'Beach Tennis',       foto: 'beach.webp',     foco: '50% 35%', texto: 'Raquete, bolinha e jogo em dupla na areia.' },
   voleiareia: { nome: 'Vôlei de Areia',    foto: 'voleiareia.webp', foco: '50% 35%', texto: 'Toque, manchete e deslocamento na areia.' }
 };
@@ -75,7 +76,9 @@ const GRADE = {
     ['capoeira', 10, 15, [0, 2], '18:00', '18:50', 'Salão', 7],
     ['handebol', 10, 14, [0, 2], '19:00', '19:50', 'Quadra', 8],
     ['beach', 8, 12,   [5],    '08:30', '09:45', 'Quadra de areia', 6],
-    ['voleiareia', 11, 16, [5], '10:00', '11:15', 'Quadra de areia', 8]
+    ['voleiareia', 11, 16, [5], '10:00', '11:15', 'Quadra de areia', 8],
+    ['tenis', 6, 9,    [1, 3], '17:00', '17:50', 'Quadra de tênis', 4],
+    ['tenis', 10, 14,  [1, 3], '18:00', '18:50', 'Quadra de tênis', 6]
   ],
   jatoba: [
     ['natacao', 3, 5, [0, 2], '09:00', '09:40', 'Piscina', 4],
@@ -103,7 +106,8 @@ const GRADE = {
     ['street', 12, 17, [0, 2], '18:00', '18:50', 'Salão', 3],
     ['handebol', 11, 15, [4],  '19:10', '20:20', 'Quadra', 6],
     ['skate', 6, 10,   [1, 3], '16:00', '16:50', 'Pista de skate', 5],
-    ['skate', 11, 16,  [5],    '10:45', '12:00', 'Pista de skate', 7]
+    ['skate', 11, 16,  [5],    '10:45', '12:00', 'Pista de skate', 7],
+    ['tenis', 7, 11,   [0, 2], '17:00', '17:50', 'Quadra de tênis', 5]
   ],
   pequi: [
     ['futsal', 4, 6,  [1, 3], '17:00', '17:50', 'Quadra', 6],
@@ -119,11 +123,9 @@ const GRADE = {
   ]
 };
 
-/* Valores de exemplo: são os do CDJ Educacional publicados no site atual */
-const PLANOS = {
-  mensal: { nome: 'Mensal', valor: 140, texto: 'Você paga o valor de cada mês, mais a taxa de matrícula.' },
-  anual:  { nome: 'Anual',  valor: 120, texto: 'Mensalidade menor. Cancelar antes do fim gera multa de 20% sobre o valor total do curso.' }
-};
+/* Mensalidade: referência citada pela Performance na reunião de 16/12 (duas aulas de 50 minutos por semana). Confirmar por condomínio.
+   Taxa de matrícula: exemplo, é a da unidade CDJ Educacional no site atual. */
+const MENSALIDADE = 255;
 const TAXA_MATRICULA = 50;
 const descontoPorMatriculas = n => n < 2 ? 0 : (n - 1) * 5; // 2 = 5%, 3 = 10% e assim por diante
 

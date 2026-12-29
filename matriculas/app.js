@@ -16,7 +16,7 @@ const zap = txt => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`;
 /* ---------- estado ---------- */
 const novo = () => ({
   condo: '', idade: 7, todas: false, mod: '', dias: [], per: '', modo: 'lista', sel: '', vitrine: '',
-  passo: 0, atual: 0, itens: [], resp: { mora: 'sim' }, plano: 'mensal', pg: 'pix', aceite: {}, pedido: '', ct: null
+  passo: 0, atual: 0, itens: [], resp: { mora: 'sim' }, pg: 'pix', aceite: {}, pedido: '', ct: null
 });
 let st = novo();
 window.claude?.hot?.snapshot?.(() => ({ st, naMatricula: !$('#matricula').hidden }));
@@ -157,7 +157,7 @@ function atualizar() {
 }
 
 /* ---------- modalidades e valores ---------- */
-const ORDEM = ['futsal', 'natacao', 'judo', 'gr', 'skate', 'capoeira', 'basquete', 'ga', 'beach', 'street', 'circo', 'patinacao', 'parkour', 'bale', 'xadrez', 'handebol', 'tenismesa', 'funcional', 'voleiareia', 'volei'];
+const ORDEM = ['futsal', 'natacao', 'judo', 'gr', 'skate', 'capoeira', 'basquete', 'ga', 'beach', 'street', 'circo', 'patinacao', 'tenis', 'parkour', 'bale', 'xadrez', 'handebol', 'tenismesa', 'funcional', 'voleiareia', 'volei'];
 function desenharMosaico() {
   $('#mosaico').innerHTML = ORDEM.map((m, i) => { const M = MODALIDADES[m]; return `<button type="button" class="peca surge ${i % 2 ? 'v1' : ''}" data-vitrine="${m}" aria-pressed="${st.vitrine === m}">${M.foto ? `<img src="img/${M.foto}" alt="" loading="lazy" style="object-position:${M.foco}">` : ic(m)}<b>${M.nome}</b></button>`; }).join('');
 }
@@ -166,7 +166,8 @@ function desenharOnde() {
   const cs = CONDOMINIOS.filter(c => TURMAS.some(t => t.condo === c.id && t.mod === st.vitrine));
   $('#ondeTem').innerHTML = st.vitrine ? `<div class="onde"><span>${MODALIDADES[st.vitrine].nome} tem turma em:</span>${cs.map(c => `<button type="button" class="ficha" data-ir="${c.id}">${esc(c.nome)}</button>`).join('')}</div>` : '';
 }
-$('#planos').innerHTML = Object.values(PLANOS).map(p => `<div><h3>Plano ${p.nome.toLowerCase()}</h3><p class="n">${reais(p.valor)}<small> por mês</small></p><p>${p.texto}</p></div>`).join('')
+$('#planos').innerHTML = `<div><h3>Mensalidade</h3><p class="n">${reais(MENSALIDADE)}<small> por aluno</small></p><p>Duas aulas de 50 minutos por semana.</p></div>
+  <div><h3>Taxa de matrícula</h3><p class="n">${reais(TAXA_MATRICULA)}<small> uma única vez</small></p><p>Entra só na primeira cobrança, com a primeira mensalidade.</p></div>`
   + `<div><h3>Mais de uma matrícula</h3><p class="n">5%<small> de desconto</small></p><p>Com três matrículas o desconto vai a 10%. Vale para irmãos e para o mesmo aluno em outra aula.</p></div>`;
 
 /* ---------- matrícula ---------- */
@@ -201,13 +202,13 @@ function campo(k, rot, o = {}) {
 const fichas = (k, rot, ops) => `<div class="c c6"><span class="rot" id="r-${k.replace(/\./g, '-')}">${rot}</span><div class="fx" role="radiogroup" aria-labelledby="r-${k.replace(/\./g, '-')}">${ops.map(([v, n]) => `<button type="button" class="ficha" role="radio" data-f="${k}" data-v="${v}" aria-checked="${ler(k) === v}">${n}</button>`).join('')}</div><p class="erro" data-e="${k}"></p></div>`;
 
 function conta() {
-  const n = st.itens.length, d = descontoPorMatriculas(n), men = n * PLANOS[st.plano].valor, desc = men * d / 100, taxa = n * TAXA_MATRICULA;
+  const n = st.itens.length, d = descontoPorMatriculas(n), men = n * MENSALIDADE, desc = men * d / 100, taxa = n * TAXA_MATRICULA;
   return { n, d, men, desc, taxa, total: men - desc + taxa };
 }
 function resumo() {
   const c = conta();
   return `<aside class="resumo" aria-label="Resumo da matrícula"><h3>Sua matrícula</h3><ul>${st.itens.map(i => { const t = turma(i.turma); return `<li><b>${MODALIDADES[t.mod].nome}</b>${nomeDias(t.dias)}, ${hora(t.ini)} às ${hora(t.fim)}<br>${esc(condo(t.condo).nome)}<br>${i.aluno.nome ? esc(i.aluno.nome) : faixa(t)}</li>`; }).join('')}</ul>
-    <dl class="conta"><dt>1ª mensalidade (${PLANOS[st.plano].nome.toLowerCase()})</dt><dd>${reais(c.men)}</dd>${c.d ? `<dt>Desconto de ${c.d}%</dt><dd>-${reais(c.desc)}</dd>` : ''}<dt>Taxa de matrícula</dt><dd>${reais(c.taxa)}</dd><dt class="tot">Total hoje</dt><dd class="tot">${reais(c.total)}</dd></dl></aside>`;
+    <dl class="conta"><dt>1ª mensalidade</dt><dd>${reais(c.men)}</dd>${c.d ? `<dt>Desconto de ${c.d}%</dt><dd>-${reais(c.desc)}</dd>` : ''}<dt>Taxa de matrícula</dt><dd>${reais(c.taxa)}</dd><dt class="tot">Total hoje</dt><dd class="tot">${reais(c.total)}</dd></dl></aside>`;
 }
 
 const TELA = [
@@ -240,10 +241,9 @@ const TELA = [
       <div><dt>Aluno</dt><dd>${esc(i.aluno.nome)}, ${anos(i.aluno.nasc)} anos<br>${i.aluno.saida === 'sozinho' ? 'Volta sozinho' : 'Sai com pessoa autorizada'}</dd><button type="button" class="bt solto" data-aluno="${n}">Editar</button></div>`;
     }).join('')}<div><dt>Responsável</dt><dd>${esc(r.nome)} (${esc(r.parentesco.toLowerCase())})<br>${esc(r.tel)}, ${esc(r.email)}<br>${esc(end)}</dd><button type="button" class="bt solto" data-passo="0">Editar</button></div></dl>
     <div class="aviso">${ic('mais')}<div>Tem mais um filho ou quer outra aula? A segunda matrícula dá 5% de desconto e aproveita este cadastro.<div class="fx"><button type="button" class="bt linha" data-acao="outra">Adicionar matrícula</button></div></div></div>
-    <h3>Plano</h3><div class="escolha">${Object.entries(PLANOS).map(([k, p]) => `<label class="op"><input type="radio" name="plano" value="${k}" ${st.plano === k ? 'checked' : ''}><span><b>${p.nome}, ${reais(p.valor)} por mês</b><small>${p.texto}</small></span></label>`).join('')}</div>
     <h3>Autorizações</h3>
     <label class="aceite"><input type="checkbox" data-ok="dados" ${st.aceite.dados ? 'checked' : ''}><span>Sou responsável legal e autorizo o uso dos dados do aluno para a matrícula, as aulas e emergências.</span></label>
-    <label class="aceite"><input type="checkbox" data-ok="regras" ${st.aceite.regras ? 'checked' : ''}><span>Li e aceito as regras do plano, incluindo a multa de cancelamento do plano anual.</span></label>
+    <label class="aceite"><input type="checkbox" data-ok="regras" ${st.aceite.regras ? 'checked' : ''}><span>Li e aceito as regras da matrícula e da mensalidade.</span></label>
     <label class="aceite"><input type="checkbox" data-ok="imagem" ${st.aceite.imagem ? 'checked' : ''}><span>Autorizo fotos e vídeos do aluno nas aulas e nos festivais. (opcional)</span></label><p class="erro" id="erroOk" role="alert"></p>`;
   },
   () => `<h2 tabindex="-1">Como você prefere pagar?</h2><div class="escolha" style="margin-top:22px">
@@ -332,7 +332,7 @@ const CT = {
   quem: { p: 'Como a gente pode ajudar?', ops: [['aula', 'Quero uma aula para meu filho'], ['levar', 'Quero levar a Performance para um condomínio'], ['aluno', 'Meu filho já é aluno'], ['espera', 'Quero entrar em uma lista de espera']] },
   papel: { p: 'Qual é a sua relação com o condomínio?', ops: [['Morador', 'Sou morador'], ['Síndico', 'Sou síndico ou conselheiro'], ['Administradora', 'Sou da administradora']] },
   condo: { p: 'Qual é o nome do condomínio?', ph: 'Nome e bairro' },
-  espaco: { p: 'Que espaços existem para as aulas?', varios: 1, ops: [['Quadra', 'Quadra'], ['Piscina', 'Piscina'], ['Salão', 'Salão ou brinquedoteca'], ['Quadra de areia', 'Quadra de areia'], ['Área externa', 'Área externa'], ['Não sei', 'Ainda não sei']] },
+  espaco: { p: 'Que espaços existem para as aulas?', varios: 1, ops: [['Quadra', 'Quadra'], ['Piscina', 'Piscina'], ['Salão', 'Salão ou brinquedoteca'], ['Quadra de areia', 'Quadra de areia'], ['Quadra de tênis', 'Quadra de tênis'], ['Área externa', 'Área externa'], ['Não sei', 'Ainda não sei']] },
   idade: { p: 'Qual é a idade do aluno?', ops: [['3 a 5 anos', '3 a 5 anos'], ['6 a 9 anos', '6 a 9 anos'], ['10 a 13 anos', '10 a 13 anos'], ['14 a 17 anos', '14 a 17 anos']] },
   assunto: { p: 'Sobre o que você quer falar?', ops: [['Troca de turma', 'Troca de turma ou horário'], ['Pagamento', 'Pagamento'], ['Cancelamento', 'Cancelamento'], ['Outro assunto', 'Outro assunto']] },
   nome: { p: 'Como você se chama?', ph: 'Seu nome', ac: 'name' },
@@ -417,7 +417,6 @@ mt.addEventListener('input', e => {
 });
 mt.addEventListener('change', e => {
   const t = e.target;
-  if (t.name === 'plano') { st.plano = t.value; $('.resumo').outerHTML = resumo(); }
   if (t.name === 'pg') { st.pg = t.value; desenharMatricula(false); $(`[name=pg][value=${st.pg}]`).focus({ preventScroll: true }); }
   if (t.dataset.ok) { st.aceite[t.dataset.ok] = t.checked; $('#erroOk').textContent = ''; }
 });
