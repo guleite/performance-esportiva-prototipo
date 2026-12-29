@@ -14,3 +14,7 @@ HTML, CSS e JavaScript puros, sem etapa de build.
 - Confirmar o número de WhatsApp (constante `WHATSAPP` no `dados.js` ou `app.js` de cada pasta).
 - Autorização de imagem das crianças: confirmada pela agência em 29/12/2026.
 - As páginas têm `noindex`. Remover quando o site for ao ar no domínio definitivo.
+
+## Publicar
+
+Rode `./marcar-versao.sh` antes de cada commit que mude a versão 2. Ele renova a marca `?v=` do CSS e do JS, para o navegador não usar arquivos antigos.

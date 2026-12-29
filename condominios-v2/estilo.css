@@ -5,8 +5,8 @@
 /* Hallmark · answered F7 · a cápsula do menu é o próprio controle de navegação, pedida como marca visual desta versão */
 /* Hallmark · waive 44c · a foto aérea leva embaixo a fileira de espaços extras, que desloca o centro · a foto aérea e os botões de quadra de areia, pista e tênis formam um bloco só */
 /* Hallmark · answered F15 · os vãos mudam entre o simulador e as seções editoriais porque as colunas têm funções diferentes */
-@import url("./tokens.css");
-@import url("./base.css");
+@import url("./tokens.css?v=20261229163515");
+@import url("./base.css?v=20261229163515");
 
 /* ---------- base da página ---------- */
 html { scroll-behavior: smooth; scroll-padding-top: 104px; }

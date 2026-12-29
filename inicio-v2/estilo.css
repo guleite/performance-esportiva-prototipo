@@ -5,8 +5,8 @@
 /* Hallmark · waive 23 · o laranja pinta só a porta dos condomínios, uma das duas escolhas da página · a postura é de blocos de cor: cada porta é um bloco inteiro, marinho ou laranja */
 /* Hallmark · waive 44c · as fotos ficam dentro das portas, abaixo do título · o título apresenta as duas portas e as fotos pertencem a cada uma delas */
 /* Hallmark · dismissed 77 · página de entrada: só divide o caminho entre as duas páginas completas */
-@import url("./tokens.css");
-@import url("./base.css");
+@import url("./tokens.css?v=20261229163515");
+@import url("./base.css?v=20261229163515");
 
 /* ---------- base da página ---------- */
 html { scroll-behavior: smooth; scroll-padding-top: 104px; }
