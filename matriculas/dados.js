@@ -124,9 +124,9 @@ const GRADE = {
 };
 
 /* Mensalidade: valor único para todos os condomínios (duas aulas de 50 minutos por semana). As escolas têm valores próprios e não entram aqui.
-   Taxa de matrícula: exemplo, é a da unidade CDJ Educacional no site atual. */
+   Taxa de matrícula: provisória, a confirmar com a Performance. */
 const MENSALIDADE = 255;
-const TAXA_MATRICULA = 50;
+const TAXA_MATRICULA = 120;
 const descontoPorMatriculas = n => n < 2 ? 0 : (n - 1) * 5; // 2 = 5%, 3 = 10% e assim por diante
 
 const TURMAS = Object.entries(GRADE).flatMap(([condo, linhas]) => linhas.map((l, i) => ({
