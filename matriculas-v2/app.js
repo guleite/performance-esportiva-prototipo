@@ -24,7 +24,7 @@ window.claude?.hot?.snapshot?.(() => ({ st, naMatricula: !$('#matricula').hidden
 /* ---------- busca de condomínio ---------- */
 function montarCombo(alvo) {
   const k = alvo.dataset.combo;
-  alvo.innerHTML = `${ic('busca')}<input id="condo${k}" role="combobox" aria-expanded="false" aria-controls="lista${k}" aria-autocomplete="list" autocomplete="off" placeholder="Digite o nome ou o bairro">
+  alvo.innerHTML = `${ic('busca')}<input id="condo${k}" role="combobox" aria-expanded="false" aria-controls="lista${k}" aria-autocomplete="list" autocomplete="off" placeholder="Nome ou bairro">
     <button type="button" class="limpa" aria-label="Limpar condomínio">${ic('x')}</button><ul id="lista${k}" role="listbox" aria-label="Condomínios" hidden></ul>`;
   const inp = $('input', alvo), ul = $('ul', alvo), x = $('.limpa', alvo);
   let pos = -1, ops = [];
