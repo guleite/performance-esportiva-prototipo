@@ -157,9 +157,9 @@ function atualizar() {
 }
 
 /* ---------- modalidades e valores ---------- */
-const ORDEM = ['futsal', 'natacao', 'judo', 'gr', 'parkour', 'bale', 'volei', 'ga', 'funcional'];
+const ORDEM = ['futsal', 'natacao', 'judo', 'gr', 'skate', 'capoeira', 'basquete', 'ga', 'beach', 'street', 'circo', 'patinacao', 'parkour', 'bale', 'xadrez', 'handebol', 'tenismesa', 'funcional', 'voleiareia', 'volei'];
 function desenharMosaico() {
-  $('#mosaico').innerHTML = ORDEM.map((m, i) => { const M = MODALIDADES[m]; return `<button type="button" class="peca surge ${i % 2 ? 'v1' : ''}" data-vitrine="${m}" aria-pressed="${st.vitrine === m}">${M.foto ? `<img src="img/${M.foto}" alt="" loading="lazy">` : ic(m)}<b>${M.nome}</b></button>`; }).join('');
+  $('#mosaico').innerHTML = ORDEM.map((m, i) => { const M = MODALIDADES[m]; return `<button type="button" class="peca surge ${i % 2 ? 'v1' : ''}" data-vitrine="${m}" aria-pressed="${st.vitrine === m}">${M.foto ? `<img src="img/${M.foto}" alt="" loading="lazy" style="object-position:${M.foco}">` : ic(m)}<b>${M.nome}</b></button>`; }).join('');
 }
 function desenharOnde() {
   $$('[data-vitrine]').forEach(b => b.setAttribute('aria-pressed', b.dataset.vitrine === st.vitrine));
@@ -332,7 +332,7 @@ const CT = {
   quem: { p: 'Como a gente pode ajudar?', ops: [['aula', 'Quero uma aula para meu filho'], ['levar', 'Quero levar a Performance para um condomínio'], ['aluno', 'Meu filho já é aluno'], ['espera', 'Quero entrar em uma lista de espera']] },
   papel: { p: 'Qual é a sua relação com o condomínio?', ops: [['Morador', 'Sou morador'], ['Síndico', 'Sou síndico ou conselheiro'], ['Administradora', 'Sou da administradora']] },
   condo: { p: 'Qual é o nome do condomínio?', ph: 'Nome e bairro' },
-  espaco: { p: 'Que espaços existem para as aulas?', varios: 1, ops: [['Quadra', 'Quadra'], ['Piscina', 'Piscina'], ['Salão', 'Salão ou brinquedoteca'], ['Área externa', 'Área externa'], ['Não sei', 'Ainda não sei']] },
+  espaco: { p: 'Que espaços existem para as aulas?', varios: 1, ops: [['Quadra', 'Quadra'], ['Piscina', 'Piscina'], ['Salão', 'Salão ou brinquedoteca'], ['Quadra de areia', 'Quadra de areia'], ['Área externa', 'Área externa'], ['Não sei', 'Ainda não sei']] },
   idade: { p: 'Qual é a idade do aluno?', ops: [['3 a 5 anos', '3 a 5 anos'], ['6 a 9 anos', '6 a 9 anos'], ['10 a 13 anos', '10 a 13 anos'], ['14 a 17 anos', '14 a 17 anos']] },
   assunto: { p: 'Sobre o que você quer falar?', ops: [['Troca de turma', 'Troca de turma ou horário'], ['Pagamento', 'Pagamento'], ['Cancelamento', 'Cancelamento'], ['Outro assunto', 'Outro assunto']] },
   nome: { p: 'Como você se chama?', ph: 'Seu nome', ac: 'name' },
