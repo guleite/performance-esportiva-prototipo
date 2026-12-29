@@ -123,7 +123,7 @@ const GRADE = {
   ]
 };
 
-/* Mensalidade: referência citada pela Performance na reunião de 16/12 (duas aulas de 50 minutos por semana). Confirmar por condomínio.
+/* Mensalidade: valor único para todos os condomínios (duas aulas de 50 minutos por semana). As escolas têm valores próprios e não entram aqui.
    Taxa de matrícula: exemplo, é a da unidade CDJ Educacional no site atual. */
 const MENSALIDADE = 255;
 const TAXA_MATRICULA = 50;
