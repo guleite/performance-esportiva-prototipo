@@ -12,24 +12,39 @@ const ESPACOS = {
   quadra:  { nome: 'Quadra', de: 'da quadra', em: 'na quadra', ic: 'futsal', x: 31, y: 30, d: 'M279 86H529V487H279Z' },
   piscina: { nome: 'Piscina', de: 'da piscina', em: 'na piscina', ic: 'natacao', x: 65, y: 26, d: 'M650 106H1036V408H792V373H650Z' },
   externa: { nome: 'Área externa', de: 'da área externa', em: 'na área externa', ic: 'funcional', x: 33, y: 71, d: 'M345 562 540 541 592 610 622 720 615 890 482 894 335 832 268 800 300 690Z' },
-  salao:   { nome: 'Salão', de: 'do salão', em: 'no salão', ic: 'predio', x: 67.5, y: 77, d: 'M717 598H903V577H1035V700H1041V862H984V898H826V876H752V860H717Z' }
+  salao:   { nome: 'Salão', de: 'do salão', em: 'no salão', ic: 'predio', x: 67.5, y: 77, d: 'M717 598H903V577H1035V700H1041V862H984V898H826V876H752V860H717Z' },
+  areia:   { nome: 'Quadra de areia', de: 'da quadra de areia', em: 'na quadra de areia' },
+  pista:   { nome: 'Pista de skate', de: 'da pista de skate', em: 'na pista de skate' },
+  tenis:   { nome: 'Quadra de tênis', de: 'da quadra de tênis', em: 'na quadra de tênis' }
 };
 const IDADES = ['3 a 5 anos', '6 a 9 anos', '10 a 14 anos'];
 const MODS = {
-  futsal:    { nome: 'Futsal', esp: 'quadra', id: [0, 1, 2] },
-  volei:     { nome: 'Vôlei', esp: 'quadra', id: [2] },
-  natacao:   { nome: 'Natação', esp: 'piscina', id: [0, 1, 2] },
-  judo:      { nome: 'Judô', esp: 'salao', id: [0, 1, 2] },
-  bale:      { nome: 'Balé', esp: 'salao', id: [0, 1] },
-  gr:        { nome: 'Ginástica rítmica', esp: 'salao', id: [1, 2] },
-  ga:        { nome: 'Ginástica artística', esp: 'salao', id: [0, 1, 2] },
-  funcional: { nome: 'Funcional Kids', esp: 'externa', id: [1, 2] },
-  parkour:   { nome: 'Parkour', esp: 'externa', id: [1, 2] }
+  futsal:     { nome: 'Futsal', esp: 'quadra', id: [0, 1, 2] },
+  volei:      { nome: 'Vôlei', esp: 'quadra', id: [2] },
+  handebol:   { nome: 'Handebol', esp: 'quadra', id: [2] },
+  basquete:   { nome: 'Basquete', esp: 'quadra', id: [1, 2] },
+  patinacao:  { nome: 'Patinação', esp: 'quadra', id: [1, 2] },
+  natacao:    { nome: 'Natação', esp: 'piscina', id: [0, 1, 2] },
+  judo:       { nome: 'Judô', esp: 'salao', id: [0, 1, 2] },
+  bale:       { nome: 'Balé', esp: 'salao', id: [0, 1] },
+  gr:         { nome: 'Ginástica rítmica', esp: 'salao', id: [1, 2] },
+  ga:         { nome: 'Ginástica artística', esp: 'salao', id: [0, 1, 2] },
+  capoeira:   { nome: 'Capoeira', esp: 'salao', id: [1, 2] },
+  street:     { nome: 'Street dance', esp: 'salao', id: [1, 2] },
+  circo:      { nome: 'Circo', esp: 'salao', id: [1, 2] },
+  xadrez:     { nome: 'Xadrez', esp: 'salao', id: [1, 2] },
+  tenismesa:  { nome: 'Tênis de mesa', esp: 'salao', id: [2] },
+  funcional:  { nome: 'Funcional Kids', esp: 'externa', id: [1, 2] },
+  parkour:    { nome: 'Parkour', esp: 'externa', id: [1, 2] },
+  beach:      { nome: 'Beach tennis', esp: 'areia', id: [1, 2] },
+  voleiareia: { nome: 'Vôlei de areia', esp: 'areia', id: [2] },
+  skate:      { nome: 'Skate', esp: 'pista', id: [1, 2] },
+  tenis:      { nome: 'Tênis', esp: 'tenis', id: [1, 2] }
 };
 const TURNOS = { manha: { nome: 'Manhã', ini: 8 }, tarde: { nome: 'Tarde', ini: 14 }, noite: { nome: 'Fim do dia', ini: 17 } };
 const DIAS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'], VAGAS = 4, MIN = 50; // 4 horários por turno, aulas de 50 min
 
-const inicio = () => ({ esp: ['quadra', 'piscina', 'salao'], fora: ['volei', 'gr', 'ga'], id: [1, 2], turno: 'noite', papel: 'sindico', condo: '', ct: null });
+const inicio = () => ({ esp: ['quadra', 'piscina', 'salao'], fora: ['volei', 'handebol', 'basquete', 'patinacao', 'gr', 'ga', 'capoeira', 'street', 'circo', 'xadrez', 'tenismesa'], id: [1, 2], turno: 'noite', papel: 'sindico', condo: '', ct: null });
 let st = inicio();
 window.claude?.hot?.snapshot?.(() => st);
 
@@ -53,25 +68,29 @@ function montar() {
 }
 
 /* ---------- desenho ---------- */
-$('#zonas').innerHTML = Object.entries(ESPACOS).map(([k, e]) => `<g class="zona" data-z="${k}"><clipPath id="cp-${k}"><path d="${e.d}"/></clipPath><image href="img/aereo.webp" width="1300" height="975" clip-path="url(#cp-${k})"/><path pathLength="1" d="${e.d}"/></g>`).join('');
+const NA_FOTO = Object.entries(ESPACOS).filter(([, e]) => e.d); // os demais viram botões abaixo da foto
+$('#zonas').innerHTML = NA_FOTO.map(([k, e]) => `<g class="zona" data-z="${k}"><clipPath id="cp-${k}"><path d="${e.d}"/></clipPath><image href="img/aereo.webp" width="1300" height="975" clip-path="url(#cp-${k})"/><path pathLength="1" d="${e.d}"/></g>`).join('');
 $('#zonas').setAttribute('preserveAspectRatio', 'none');
-$('#pinos').innerHTML = Object.entries(ESPACOS).map(([k, e]) => `<button type="button" class="pino" data-esp="${k}" style="--x:${e.x}%;top:${e.y}%">${ic(e.ic)}${e.nome}</button>`).join('');
+$('#extras').innerHTML = Object.entries(ESPACOS).filter(([, e]) => !e.d).map(([k, e]) => `<button type="button" class="extra" data-esp="${k}">${e.nome}</button>`).join('');
+$('#pinos').innerHTML = NA_FOTO.map(([k, e]) => `<button type="button" class="pino" data-esp="${k}" style="--x:${e.x}%;top:${e.y}%">${ic(e.ic)}${e.nome}</button>`).join('');
 $('#btMenu').innerHTML = ic('menu'); $('#icZap').innerHTML = ic('zap');
 $('#copiar').innerHTML = ic('copia') + '<span>Copiar texto</span>';
 
 function desenhar() {
   document.querySelectorAll('.zona').forEach(z => z.classList.toggle('on', st.esp.includes(z.dataset.z)));
-  document.querySelectorAll('.pino').forEach(p => p.setAttribute('aria-pressed', st.esp.includes(p.dataset.esp)));
+  document.querySelectorAll('.pino,.extra').forEach(p => p.setAttribute('aria-pressed', st.esp.includes(p.dataset.esp)));
   const cabem = espacos().flatMap(modsDe);
-  $('#cabe').innerHTML = cabem.length ? `<p>Nesses espaços cabem</p><ul>${cabem.map(m => `<li>${ic(m)}${MODS[m].nome}</li>`).join('')}</ul>` : '<p>Marque um espaço na foto para ver as modalidades que cabem nele.</p>';
+  /* até 7 nomes, revezando entre os espaços; o resto fica no simulador */
+  const fila = [0, 1, 2, 3, 4, 5, 6, 7, 8].flatMap(n => espacos().map(e => modsDe(e)[n]).filter(Boolean)), mostra = fila.slice(0, 7), resto = fila.length - mostra.length;
+  $('#cabe').innerHTML = cabem.length ? `<p>Nesses espaços ${cabem.length === 1 ? 'cabe' : 'cabem'}</p><ul>${mostra.map(m => `<li>${ic(m)}${MODS[m].nome}</li>`).join('')}</ul>${resto ? `<a href="#semana">e mais ${resto} no simulador</a>` : ''}` : '<p>Marque um espaço na foto para ver as modalidades que cabem nele.</p>';
 
   const ficha = (d, v, on, t) => `<button type="button" class="ficha" data-${d}="${v}" aria-pressed="${on}">${t}</button>`;
   $('#controles').innerHTML = [
     ['Espaços', Object.keys(ESPACOS).map(e => ficha('esp', e, st.esp.includes(e), ESPACOS[e].nome))],
-    ['Modalidades', cabem.length ? cabem.map(m => ficha('mod', m, !st.fora.includes(m), MODS[m].nome)) : ['<span class="nota">Marque um espaço primeiro.</span>']],
+    ['Modalidades', cabem.length ? espacos().map(e => `<small>${ESPACOS[e].nome}</small><div class="fx">${modsDe(e).map(m => ficha('mod', m, !st.fora.includes(m), MODS[m].nome)).join('')}</div>`) : ['<span class="nota">Marque um espaço primeiro.</span>'], 1],
     ['Idade das crianças', IDADES.map((t, i) => ficha('idade', i, st.id.includes(i), t))],
     ['Quando pode ter aula', Object.keys(TURNOS).map(t => ficha('turno', t, st.turno === t, TURNOS[t].nome))]
-  ].map(([t, b]) => `<div role="group" aria-label="${t}"><b>${t}</b><div class="fx">${b.join('')}</div></div>`).join('');
+  ].map(([t, b, solto]) => `<div role="group" aria-label="${t}"><b>${t}</b>${solto ? b.join('') : `<div class="fx">${b.join('')}</div>`}</div>`).join('');
 
   const { aulas, sobra } = montar();
   $('#quadro').innerHTML = aulas.length ? DIAS.map((d, n) => {
@@ -81,9 +100,9 @@ function desenhar() {
   $('#sobra').textContent = sobra.length ? `${sobra.length === 1 ? 'Uma turma não coube' : sobra.length + ' turmas não couberam'} nesse horário. Dá para usar outro período do dia.` : '';
 
   const total = DIAS.length * VAGAS * 60;
-  $('#uso').innerHTML = Object.keys(ESPACOS).map(e => {
-    const min = aulas.filter(a => a.e === e).length * MIN, on = st.esp.includes(e);
-    return `<div class="${on ? '' : 'off'}"><span>${ESPACOS[e].nome}</span><b>${on ? tempo(min) + ' de aula' : 'Não marcado'}</b><div class="barra"><i style="transform:scaleX(${min / total})"></i></div><small class="nota">${on ? `das ${total / 60}h do período, de segunda a sexta` : 'Sem uso na simulação'}</small></div>`;
+  $('#uso').innerHTML = espacos().map(e => {
+    const min = aulas.filter(a => a.e === e).length * MIN;
+    return `<div><span>${ESPACOS[e].nome}</span><b>${min ? tempo(min) + ' de aula' : 'Sem aula'}</b><div class="barra"><i style="transform:scaleX(${min / total})"></i></div><small class="nota">das ${total / 60}h do período, de segunda a sexta</small></div>`;
   }).join('');
   desenharPauta();
 }
@@ -116,7 +135,7 @@ const CT = {
   carteira: { p: 'Para quantos condomínios seria?', ops: ['Um', 'De 2 a 5', 'Mais de 5'] },
   condo: { p: 'Qual é o condomínio?', ph: 'Nome e bairro', ac: 'off' },
   unidades: { p: 'Quantas unidades ele tem?', ops: ['Até 50', 'De 51 a 150', 'De 151 a 300', 'Mais de 300', 'Não sei'] },
-  espacos: { p: 'Que espaços existem para as aulas?', varios: 1, ops: ['Quadra', 'Piscina', 'Salão', 'Área externa', 'Ainda não sei'] },
+  espacos: { p: 'Que espaços existem para as aulas?', varios: 1, ops: [...Object.values(ESPACOS).map(e => e.nome), 'Ainda não sei'] },
   fase: { p: 'Em que pé está a ideia?', ops: ['Quero entender como funciona', 'Vou levar ao conselho ou à assembleia', 'Já foi aprovada'] },
   nome: { p: 'Como você se chama?', ph: 'Seu nome', ac: 'name' },
   tel: { p: 'Qual é o seu WhatsApp?', ph: '(61) 90000-0000', ac: 'tel', tel: 1 }
