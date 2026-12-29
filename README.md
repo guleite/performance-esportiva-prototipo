@@ -2,13 +2,14 @@
 
 - `matriculas/`: site de matrículas em condomínios. Condomínios, turmas, vagas e valores ficam em `matriculas/dados.js`.
 - `condominios/`: landing page para síndicos e administradoras.
-- `index.html`: página de entrada com os dois links.
+- `matriculas-v2/` e `condominios-v2/`: versão 2 das duas páginas, com novo desenho.
+- `index.html`: página de entrada com links para as duas versões.
 
 HTML, CSS e JavaScript puros, sem etapa de build.
 
 ## Antes da versão final
 
 - Condomínios, turmas, vagas e valores são exemplos. O pagamento é simulado e nenhum dado é enviado.
-- Confirmar o número de WhatsApp (constante `WHATSAPP` em `matriculas/dados.js` e `condominios/app.js`).
+- Confirmar o número de WhatsApp (constante `WHATSAPP` no `dados.js` ou `app.js` de cada pasta).
 - Autorização de imagem das crianças: confirmada pela agência em 29/12/2026.
 - As páginas têm `noindex`. Remover quando o site for ao ar no domínio definitivo.
